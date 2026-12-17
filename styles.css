@@ -1,0 +1,429 @@
+/* ==========================================================================
+   Garaje V8 - Estilos personalizados (complemento a Bootstrap 5.3.9)
+   Paleta: Asfalto oscuro, tarjetas grafito, texto claro y acento rojo motor
+   ========================================================================== */
+
+:root {
+  --bg-asfalto: #0F1115;
+  --bg-tarjeta: #1A1E26;
+  --bg-tarjeta-hover: #222834;
+  --texto-principal: #F4F5F7;
+  --texto-secundario: #A7B0BE;
+  --acento-rojo: #E63946;
+  --acento-rojo-hover: #C92A37;
+  --borde-sutil: rgba(244, 245, 247, 0.12);
+}
+
+/* Base general */
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--bg-asfalto);
+  color: var(--texto-principal);
+  font-family: "Segoe UI", system-ui, -apple-system, Roboto, "Helvetica Neue", Arial, sans-serif;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+main {
+  flex: 1;
+}
+
+.texto-secundario {
+  color: var(--texto-secundario);
+}
+
+/* ==========================================================================
+   Navbar
+   ========================================================================== */
+.navbar-garaje {
+  background-color: rgba(15, 17, 21, 0.94);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid var(--borde-sutil);
+}
+
+.navbar-garaje .navbar-brand {
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--texto-principal);
+}
+
+.marca-acento {
+  color: var(--acento-rojo);
+}
+
+.navbar-garaje .nav-link {
+  color: var(--texto-secundario);
+  font-weight: 500;
+  padding-inline: 1rem;
+  transition: color 0.2s ease;
+}
+
+.navbar-garaje .nav-link:hover {
+  color: var(--texto-principal);
+}
+
+.navbar-garaje .nav-link.active {
+  color: var(--texto-principal);
+  border-bottom: 2px solid var(--acento-rojo);
+}
+
+/* ==========================================================================
+   Botones personalizados
+   ========================================================================== */
+.btn-rojo {
+  background-color: var(--acento-rojo);
+  border-color: var(--acento-rojo);
+  color: #FFFFFF;
+  font-weight: 600;
+  transition: background-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.btn-rojo:hover,
+.btn-rojo:focus {
+  background-color: var(--acento-rojo-hover);
+  border-color: var(--acento-rojo-hover);
+  color: #FFFFFF;
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(230, 57, 70, 0.35);
+}
+
+.btn-contorno-claro {
+  background-color: transparent;
+  border: 1px solid var(--borde-sutil);
+  color: var(--texto-principal);
+  font-weight: 500;
+  transition: all 0.2s ease;
+}
+
+.btn-contorno-claro:hover {
+  background-color: rgba(244, 245, 247, 0.08);
+  border-color: var(--texto-principal);
+  color: var(--texto-principal);
+}
+
+/* Botones de filtro en catalogo.html */
+.btn-filtro {
+  background-color: var(--bg-tarjeta);
+  border: 1px solid var(--borde-sutil);
+  color: var(--texto-secundario);
+  font-weight: 600;
+  padding: 0.5rem 1.15rem;
+  transition: all 0.2s ease;
+}
+
+.btn-filtro:hover {
+  border-color: var(--acento-rojo);
+  color: var(--texto-principal);
+}
+
+.btn-filtro.activo {
+  background-color: var(--acento-rojo);
+  border-color: var(--acento-rojo);
+  color: #FFFFFF;
+  box-shadow: 0 4px 14px rgba(230, 57, 70, 0.3);
+}
+
+/* ==========================================================================
+   Hero (index.html) y Cabecera de página (catalogo.html)
+   ========================================================================== */
+.hero-garaje {
+  background:
+    radial-gradient(circle at 80% 20%, rgba(230, 57, 70, 0.22), transparent 45%),
+    linear-gradient(135deg, #0B0D11 0%, var(--bg-asfalto) 55%, #171B24 100%);
+  border-bottom: 1px solid var(--borde-sutil);
+  padding: 4.5rem 0;
+  position: relative;
+  overflow: hidden;
+}
+
+.etiqueta-superior {
+  display: inline-block;
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--acento-rojo);
+  background-color: rgba(230, 57, 70, 0.12);
+  border: 1px solid rgba(230, 57, 70, 0.35);
+  border-radius: 50rem;
+  padding: 0.35rem 0.9rem;
+}
+
+.hero-titulo {
+  font-size: clamp(2.1rem, 4.5vw, 3.5rem);
+  font-weight: 800;
+  line-height: 1.12;
+  letter-spacing: -0.02em;
+}
+
+.linea-acento {
+  width: 64px;
+  height: 4px;
+  background-color: var(--acento-rojo);
+  border-radius: 2px;
+}
+
+.cabecera-catalogo {
+  background: linear-gradient(180deg, #141820 0%, var(--bg-asfalto) 100%);
+  border-bottom: 1px solid var(--borde-sutil);
+  padding: 3rem 0 2.5rem;
+}
+
+.badge-garaje {
+  background-color: var(--bg-tarjeta);
+  border: 1px solid var(--acento-rojo);
+  color: var(--texto-principal);
+  font-size: 1rem;
+  font-weight: 600;
+  padding: 0.65rem 1.2rem;
+  border-radius: 0.65rem;
+}
+
+.badge-garaje .contador-num {
+  color: var(--acento-rojo);
+  font-weight: 800;
+  font-size: 1.15rem;
+}
+
+/* ==========================================================================
+   Carousel destacado (index.html)
+   ========================================================================== */
+.carrusel-garaje {
+  border-radius: 1rem;
+  overflow: hidden;
+  border: 1px solid var(--borde-sutil);
+  background-color: var(--bg-tarjeta);
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.45);
+}
+
+.carrusel-img-wrap {
+  position: relative;
+  height: 460px;
+  background: linear-gradient(135deg, #161A22 0%, #232A36 100%);
+}
+
+.carrusel-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  display: block;
+}
+
+.carrusel-degradado {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to top,
+    rgba(15, 17, 21, 0.92) 0%,
+    rgba(15, 17, 21, 0.38) 45%,
+    rgba(15, 17, 21, 0.1) 100%
+  );
+  pointer-events: none;
+}
+
+.carrusel-garaje .carousel-caption {
+  bottom: 1.5rem;
+  text-align: left;
+  left: 5%;
+  right: 5%;
+}
+
+.carrusel-garaje .carousel-caption h3 {
+  font-weight: 800;
+  color: var(--texto-principal);
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.7);
+}
+
+.carrusel-garaje .carousel-caption p {
+  color: #E2E6ED;
+  max-width: 600px;
+}
+
+/* ==========================================================================
+   Tarjetas de categorías, datos técnicos y catálogo
+   ========================================================================== */
+.tarjeta-garaje {
+  background-color: var(--bg-tarjeta);
+  border: 1px solid var(--borde-sutil);
+  border-radius: 0.9rem;
+  color: var(--texto-principal);
+  transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease, background-color 0.25s ease;
+}
+
+.tarjeta-categoria:hover,
+.tarjeta-vehiculo:hover {
+  transform: translateY(-7px);
+  border-color: var(--acento-rojo);
+  background-color: var(--bg-tarjeta-hover);
+  box-shadow: 0 14px 30px rgba(0, 0, 0, 0.45);
+}
+
+.categoria-barra {
+  width: 44px;
+  height: 4px;
+  background-color: var(--acento-rojo);
+  border-radius: 2px;
+  transition: width 0.25s ease;
+}
+
+.tarjeta-categoria:hover .categoria-barra {
+  width: 84px;
+}
+
+/* Datos técnicos destacados */
+.tarjeta-dato {
+  background-color: var(--bg-tarjeta);
+  border: 1px solid var(--borde-sutil);
+  border-left: 4px solid var(--acento-rojo);
+  border-radius: 0.75rem;
+  padding: 1.5rem;
+  height: 100%;
+}
+
+.dato-numero {
+  font-size: 1.75rem;
+  font-weight: 800;
+  color: var(--acento-rojo);
+  line-height: 1.1;
+}
+
+/* Imágenes de tarjetas del catálogo */
+.vehiculo-img-wrap {
+  height: 215px;
+  overflow: hidden;
+  border-top-left-radius: calc(0.9rem - 1px);
+  border-top-right-radius: calc(0.9rem - 1px);
+  background: linear-gradient(135deg, #161A22 0%, #242B38 100%);
+  position: relative;
+}
+
+.vehiculo-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  transition: transform 0.35s ease;
+}
+
+.tarjeta-vehiculo:hover .vehiculo-img {
+  transform: scale(1.04);
+}
+
+.badge-categoria {
+  background-color: rgba(230, 57, 70, 0.16);
+  color: #FF7580;
+  border: 1px solid rgba(230, 57, 70, 0.4);
+  font-weight: 600;
+}
+
+.potencia-chip {
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: var(--texto-principal);
+  background-color: rgba(244, 245, 247, 0.06);
+  border: 1px solid var(--borde-sutil);
+  border-radius: 0.45rem;
+  padding: 0.25rem 0.65rem;
+}
+
+/* ==========================================================================
+   Controles de formulario y Modal
+   ========================================================================== */
+.control-oscuro {
+  background-color: var(--bg-asfalto);
+  border: 1px solid var(--borde-sutil);
+  color: var(--texto-principal);
+}
+
+.control-oscuro::placeholder {
+  color: #7D8798;
+}
+
+.control-oscuro:focus {
+  background-color: #131720;
+  border-color: var(--acento-rojo);
+  color: var(--texto-principal);
+  box-shadow: 0 0 0 0.2rem rgba(230, 57, 70, 0.25);
+}
+
+.panel-formulario {
+  background-color: var(--bg-tarjeta);
+  border: 1px solid var(--borde-sutil);
+  border-radius: 1rem;
+}
+
+.modal-garaje .modal-content {
+  background-color: var(--bg-tarjeta);
+  color: var(--texto-principal);
+  border: 1px solid var(--borde-sutil);
+  border-radius: 1rem;
+}
+
+.modal-garaje .modal-header,
+.modal-garaje .modal-footer {
+  border-color: var(--borde-sutil);
+}
+
+.especificacion-item {
+  background-color: var(--bg-asfalto);
+  border: 1px solid var(--borde-sutil);
+  border-radius: 0.65rem;
+  padding: 0.85rem 1rem;
+}
+
+.especificacion-etiqueta {
+  display: block;
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--texto-secundario);
+  margin-bottom: 0.2rem;
+}
+
+.especificacion-valor {
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--texto-principal);
+}
+
+/* ==========================================================================
+   Footer consistente
+   ========================================================================== */
+.footer-garaje {
+  background-color: #0B0D11;
+  border-top: 1px solid var(--borde-sutil);
+  color: var(--texto-secundario);
+}
+
+.footer-garaje a {
+  color: var(--texto-secundario);
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+.footer-garaje a:hover {
+  color: var(--acento-rojo);
+}
+
+/* ==========================================================================
+   Ajustes responsivos
+   ========================================================================== */
+@media (max-width: 767.98px) {
+  .hero-garaje {
+    padding: 3rem 0;
+  }
+
+  .carrusel-img-wrap {
+    height: 290px;
+  }
+
+  .carrusel-garaje .carousel-caption p {
+    font-size: 0.9rem;
+  }
+}
