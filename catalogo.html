@@ -1,0 +1,482 @@
+<!DOCTYPE html>
+<html lang="es" data-bs-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Garaje V8 | Catálogo Interactivo</title>
+
+  <!-- Bootstrap 5.3.9 CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css" rel="stylesheet">
+  <!-- Estilos propios -->
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+  <!-- Barra de navegación responsiva -->
+  <nav class="navbar navbar-expand-lg navbar-dark navbar-garaje sticky-top">
+    <div class="container">
+      <a class="navbar-brand" href="index.html">
+        Garaje <span class="marca-acento">V8</span>
+      </a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menuPrincipal" aria-controls="menuPrincipal" aria-expanded="false" aria-label="Abrir menú de navegación">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="menuPrincipal">
+        <ul class="navbar-nav ms-auto gap-lg-2">
+          <li class="nav-item">
+            <a class="nav-link" href="index.html">Inicio</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link active" aria-current="page" href="catalogo.html">Catálogo</a>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <main>
+    <!-- Encabezado con contador dinámico -->
+    <header class="cabecera-catalogo">
+      <div class="container">
+        <div class="d-flex flex-column flex-md-row align-items-md-center justify-content-between gap-3">
+          <div>
+            <div class="linea-acento mb-2"></div>
+            <h1 class="fw-bold mb-1">Catálogo de Vehículos</h1>
+            <p class="texto-secundario mb-0">
+              Filtra por categoría, busca por marca o modelo y guarda tus favoritos en tu garaje personal.
+            </p>
+          </div>
+          <div class="badge-garaje align-self-start align-self-md-center">
+            Mi Garaje (Favoritos): <span id="contador-favoritos" class="contador-num">0</span>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Controles interactivos: filtros y búsqueda -->
+    <section class="py-4">
+      <div class="container">
+        <div class="row g-3 align-items-center mb-4">
+          <div class="col-lg-7">
+            <div class="d-flex flex-wrap gap-2" role="group" aria-label="Filtros por categoría">
+              <button type="button" class="btn btn-filtro activo" data-categoria="todos">Todos</button>
+              <button type="button" class="btn btn-filtro" data-categoria="Muscle V8">Muscle V8</button>
+              <button type="button" class="btn btn-filtro" data-categoria="JDM">JDM</button>
+              <button type="button" class="btn btn-filtro" data-categoria="Europeos">Europeos</button>
+            </div>
+          </div>
+          <div class="col-lg-5">
+            <label for="input-busqueda" class="visually-hidden">Buscar vehículo por nombre o marca</label>
+            <input
+              type="search"
+              id="input-busqueda"
+              class="form-control control-oscuro"
+              placeholder="Buscar por nombre o marca (ej. Mustang, Nissan, Porsche)..."
+            >
+          </div>
+        </div>
+
+        <!-- Aviso cuando no hay coincidencias -->
+        <div id="mensaje-sin-resultados" class="alert alert-secondary text-center py-4" role="status" style="display: none;">
+          <strong class="d-block fs-5 mb-1">No se encontraron vehículos</strong>
+          <span class="small">Prueba con otro término de búsqueda o cambia la categoría seleccionada.</span>
+        </div>
+
+        <!-- Grilla responsiva con los 6 vehículos -->
+        <div id="lista-vehiculos" class="row g-4">
+
+          <!-- 1. Ford Mustang Fastback 1969 -->
+          <div class="col-12 col-md-6 col-lg-4 item-vehiculo" data-categoria="Muscle V8" data-nombre="Ford Mustang Fastback 1969">
+            <article class="card tarjeta-garaje tarjeta-vehiculo h-100">
+              <div class="vehiculo-img-wrap">
+                <img
+                  src="https://commons.wikimedia.org/wiki/Special:FilePath/1969_Ford_Mustang_fastback_(7708145162).jpg?width=1200"
+                  alt="Ford Mustang Fastback 1969"
+                  class="vehiculo-img"
+                  onerror="this.onerror=null; this.src='data:image/svg+xml;charset=UTF-8,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%20800%20450%27%3E%3Cdefs%3E%3ClinearGradient%20id%3D%27g%27%20x1%3D%270%27%20y1%3D%270%27%20x2%3D%271%27%20y2%3D%271%27%3E%3Cstop%20offset%3D%270%25%27%20stop-color%3D%27%230F1115%27/%3E%3Cstop%20offset%3D%27100%25%27%20stop-color%3D%27%231A1E26%27/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect%20width%3D%27800%27%20height%3D%27450%27%20fill%3D%27url(%23g)%27/%3E%3Crect%20y%3D%27438%27%20width%3D%27800%27%20height%3D%2712%27%20fill%3D%27%23E63946%27/%3E%3Cpath%20d%3D%27M170%20285%20L235%20215%20L350%20190%20L520%20190%20L610%20235%20L655%20255%20L655%20295%20L170%20295%20Z%27%20fill%3D%27none%27%20stroke%3D%27%23E63946%27%20stroke-width%3D%276%27%20stroke-linejoin%3D%27round%27/%3E%3Ccircle%20cx%3D%27265%27%20cy%3D%27298%27%20r%3D%2734%27%20fill%3D%27%230F1115%27%20stroke%3D%27%23F4F5F7%27%20stroke-width%3D%276%27/%3E%3Ccircle%20cx%3D%27565%27%20cy%3D%27298%27%20r%3D%2734%27%20fill%3D%27%230F1115%27%20stroke%3D%27%23F4F5F7%27%20stroke-width%3D%276%27/%3E%3Ctext%20x%3D%27400%27%20y%3D%27120%27%20text-anchor%3D%27middle%27%20fill%3D%27%23F4F5F7%27%20font-family%3D%27Segoe%20UI%2C%20Arial%2C%20sans-serif%27%20font-size%3D%2734%27%20font-weight%3D%27700%27%20letter-spacing%3D%274%27%3EGARAJE%20V8%3C/text%3E%3Ctext%20x%3D%27400%27%20y%3D%27380%27%20text-anchor%3D%27middle%27%20fill%3D%27%23A7B0BE%27%20font-family%3D%27Segoe%20UI%2C%20Arial%2C%20sans-serif%27%20font-size%3D%2718%27%3EFord%20Mustang%20Fastback%201969%3C/text%3E%3C/svg%3E';"
+                >
+              </div>
+              <div class="card-body d-flex flex-column">
+                <div class="d-flex justify-content-between align-items-center mb-2">
+                  <span class="badge badge-categoria">Muscle V8</span>
+                  <span class="small texto-secundario fw-semibold">Año 1969</span>
+                </div>
+                <h2 class="h5 fw-bold mb-2">Ford Mustang Fastback 1969</h2>
+                <div class="mb-3">
+                  <span class="potencia-chip">335 HP</span>
+                </div>
+                <div class="mt-auto d-grid gap-2">
+                  <button
+                    type="button"
+                    class="btn btn-rojo btn-ficha"
+                    data-bs-toggle="modal"
+                    data-bs-target="#modalFichaTecnica"
+                    data-titulo="Ford Mustang Fastback 1969"
+                    data-categoria="Muscle V8"
+                    data-motor="V8 428 Cobra Jet 7.0L"
+                    data-potencia="335 HP"
+                    data-anio="1969"
+                    data-aceleracion="5.5 s"
+                    data-resena="Uno de los pony cars más reconocidos de todos los tiempos. Su techo fastback y el bloque Cobra Jet lo convirtieron en un símbolo indiscutible de los muscle cars clásicos."
+                  >
+                    Ver ficha técnica
+                  </button>
+                  <button type="button" class="btn btn-contorno-claro btn-favorito" data-favorito="false">
+                    Guardar en Mi Garaje
+                  </button>
+                </div>
+              </div>
+            </article>
+          </div>
+
+          <!-- 2. Chevrolet Camaro SS 1970 -->
+          <div class="col-12 col-md-6 col-lg-4 item-vehiculo" data-categoria="Muscle V8" data-nombre="Chevrolet Camaro SS 1970">
+            <article class="card tarjeta-garaje tarjeta-vehiculo h-100">
+              <div class="vehiculo-img-wrap">
+                <img
+                  src="https://commons.wikimedia.org/wiki/Special:FilePath/1970_Camaro_SS_(11148366566).jpg?width=1200"
+                  alt="Chevrolet Camaro SS 1970"
+                  class="vehiculo-img"
+                  onerror="this.onerror=null; this.src='data:image/svg+xml;charset=UTF-8,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%20800%20450%27%3E%3Cdefs%3E%3ClinearGradient%20id%3D%27g%27%20x1%3D%270%27%20y1%3D%270%27%20x2%3D%271%27%20y2%3D%271%27%3E%3Cstop%20offset%3D%270%25%27%20stop-color%3D%27%230F1115%27/%3E%3Cstop%20offset%3D%27100%25%27%20stop-color%3D%27%231A1E26%27/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect%20width%3D%27800%27%20height%3D%27450%27%20fill%3D%27url(%23g)%27/%3E%3Crect%20y%3D%27438%27%20width%3D%27800%27%20height%3D%2712%27%20fill%3D%27%23E63946%27/%3E%3Cpath%20d%3D%27M170%20285%20L235%20215%20L350%20190%20L520%20190%20L610%20235%20L655%20255%20L655%20295%20L170%20295%20Z%27%20fill%3D%27none%27%20stroke%3D%27%23E63946%27%20stroke-width%3D%276%27%20stroke-linejoin%3D%27round%27/%3E%3Ccircle%20cx%3D%27265%27%20cy%3D%27298%27%20r%3D%2734%27%20fill%3D%27%230F1115%27%20stroke%3D%27%23F4F5F7%27%20stroke-width%3D%276%27/%3E%3Ccircle%20cx%3D%27565%27%20cy%3D%27298%27%20r%3D%2734%27%20fill%3D%27%230F1115%27%20stroke%3D%27%23F4F5F7%27%20stroke-width%3D%276%27/%3E%3Ctext%20x%3D%27400%27%20y%3D%27120%27%20text-anchor%3D%27middle%27%20fill%3D%27%23F4F5F7%27%20font-family%3D%27Segoe%20UI%2C%20Arial%2C%20sans-serif%27%20font-size%3D%2734%27%20font-weight%3D%27700%27%20letter-spacing%3D%274%27%3EGARAJE%20V8%3C/text%3E%3Ctext%20x%3D%27400%27%20y%3D%27380%27%20text-anchor%3D%27middle%27%20fill%3D%27%23A7B0BE%27%20font-family%3D%27Segoe%20UI%2C%20Arial%2C%20sans-serif%27%20font-size%3D%2718%27%3EChevrolet%20Camaro%20SS%201970%3C/text%3E%3C/svg%3E';"
+                >
+              </div>
+              <div class="card-body d-flex flex-column">
+                <div class="d-flex justify-content-between align-items-center mb-2">
+                  <span class="badge badge-categoria">Muscle V8</span>
+                  <span class="small texto-secundario fw-semibold">Año 1970</span>
+                </div>
+                <h2 class="h5 fw-bold mb-2">Chevrolet Camaro SS 1970</h2>
+                <div class="mb-3">
+                  <span class="potencia-chip">375 HP</span>
+                </div>
+                <div class="mt-auto d-grid gap-2">
+                  <button
+                    type="button"
+                    class="btn btn-rojo btn-ficha"
+                    data-bs-toggle="modal"
+                    data-bs-target="#modalFichaTecnica"
+                    data-titulo="Chevrolet Camaro SS 1970"
+                    data-categoria="Muscle V8"
+                    data-motor="V8 396 Big Block 6.5L"
+                    data-potencia="375 HP"
+                    data-anio="1970"
+                    data-aceleracion="5.8 s"
+                    data-resena="Estrenó la segunda generación del Camaro con una carrocería más baja, ancha y aerodinámica, combinando líneas inspiradas en deportivos europeos con fuerza V8 estadounidense."
+                  >
+                    Ver ficha técnica
+                  </button>
+                  <button type="button" class="btn btn-contorno-claro btn-favorito" data-favorito="false">
+                    Guardar en Mi Garaje
+                  </button>
+                </div>
+              </div>
+            </article>
+          </div>
+
+          <!-- 3. Dodge Charger R/T 1969 -->
+          <div class="col-12 col-md-6 col-lg-4 item-vehiculo" data-categoria="Muscle V8" data-nombre="Dodge Charger R/T 1969">
+            <article class="card tarjeta-garaje tarjeta-vehiculo h-100">
+              <div class="vehiculo-img-wrap">
+                <img
+                  src="https://commons.wikimedia.org/wiki/Special:FilePath/1969_Dodge_Charger_RT_440.jpg?width=1200"
+                  alt="Dodge Charger R/T 1969"
+                  class="vehiculo-img"
+                  onerror="this.onerror=null; this.src='data:image/svg+xml;charset=UTF-8,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%20800%20450%27%3E%3Cdefs%3E%3ClinearGradient%20id%3D%27g%27%20x1%3D%270%27%20y1%3D%270%27%20x2%3D%271%27%20y2%3D%271%27%3E%3Cstop%20offset%3D%270%25%27%20stop-color%3D%27%230F1115%27/%3E%3Cstop%20offset%3D%27100%25%27%20stop-color%3D%27%231A1E26%27/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect%20width%3D%27800%27%20height%3D%27450%27%20fill%3D%27url(%23g)%27/%3E%3Crect%20y%3D%27438%27%20width%3D%27800%27%20height%3D%2712%27%20fill%3D%27%23E63946%27/%3E%3Cpath%20d%3D%27M170%20285%20L235%20215%20L350%20190%20L520%20190%20L610%20235%20L655%20255%20L655%20295%20L170%20295%20Z%27%20fill%3D%27none%27%20stroke%3D%27%23E63946%27%20stroke-width%3D%276%27%20stroke-linejoin%3D%27round%27/%3E%3Ccircle%20cx%3D%27265%27%20cy%3D%27298%27%20r%3D%2734%27%20fill%3D%27%230F1115%27%20stroke%3D%27%23F4F5F7%27%20stroke-width%3D%276%27/%3E%3Ccircle%20cx%3D%27565%27%20cy%3D%27298%27%20r%3D%2734%27%20fill%3D%27%230F1115%27%20stroke%3D%27%23F4F5F7%27%20stroke-width%3D%276%27/%3E%3Ctext%20x%3D%27400%27%20y%3D%27120%27%20text-anchor%3D%27middle%27%20fill%3D%27%23F4F5F7%27%20font-family%3D%27Segoe%20UI%2C%20Arial%2C%20sans-serif%27%20font-size%3D%2734%27%20font-weight%3D%27700%27%20letter-spacing%3D%274%27%3EGARAJE%20V8%3C/text%3E%3Ctext%20x%3D%27400%27%20y%3D%27380%27%20text-anchor%3D%27middle%27%20fill%3D%27%23A7B0BE%27%20font-family%3D%27Segoe%20UI%2C%20Arial%2C%20sans-serif%27%20font-size%3D%2718%27%3EDodge%20Charger%20R/T%201969%3C/text%3E%3C/svg%3E';"
+                >
+              </div>
+              <div class="card-body d-flex flex-column">
+                <div class="d-flex justify-content-between align-items-center mb-2">
+                  <span class="badge badge-categoria">Muscle V8</span>
+                  <span class="small texto-secundario fw-semibold">Año 1969</span>
+                </div>
+                <h2 class="h5 fw-bold mb-2">Dodge Charger R/T 1969</h2>
+                <div class="mb-3">
+                  <span class="potencia-chip">375 HP</span>
+                </div>
+                <div class="mt-auto d-grid gap-2">
+                  <button
+                    type="button"
+                    class="btn btn-rojo btn-ficha"
+                    data-bs-toggle="modal"
+                    data-bs-target="#modalFichaTecnica"
+                    data-titulo="Dodge Charger R/T 1969"
+                    data-categoria="Muscle V8"
+                    data-motor="V8 440 Magnum 7.2L"
+                    data-potencia="375 HP"
+                    data-anio="1969"
+                    data-aceleracion="5.7 s"
+                    data-resena="Famoso por su parrilla dividida con faros ocultos y su silueta tipo botella de Coca-Cola, el Charger R/T (Road/Track) entrega una presencia imponente y un par brutal."
+                  >
+                    Ver ficha técnica
+                  </button>
+                  <button type="button" class="btn btn-contorno-claro btn-favorito" data-favorito="false">
+                    Guardar en Mi Garaje
+                  </button>
+                </div>
+              </div>
+            </article>
+          </div>
+
+          <!-- 4. Nissan Skyline GT-R R34 -->
+          <div class="col-12 col-md-6 col-lg-4 item-vehiculo" data-categoria="JDM" data-nombre="Nissan Skyline GT-R R34">
+            <article class="card tarjeta-garaje tarjeta-vehiculo h-100">
+              <div class="vehiculo-img-wrap">
+                <img
+                  src="https://commons.wikimedia.org/wiki/Special:FilePath/2001_Nissan_Skyline_GT-R_V-Spec_II_R34.jpg?width=1200"
+                  alt="Nissan Skyline GT-R R34"
+                  class="vehiculo-img"
+                  onerror="this.onerror=null; this.src='data:image/svg+xml;charset=UTF-8,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%20800%20450%27%3E%3Cdefs%3E%3ClinearGradient%20id%3D%27g%27%20x1%3D%270%27%20y1%3D%270%27%20x2%3D%271%27%20y2%3D%271%27%3E%3Cstop%20offset%3D%270%25%27%20stop-color%3D%27%230F1115%27/%3E%3Cstop%20offset%3D%27100%25%27%20stop-color%3D%27%231A1E26%27/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect%20width%3D%27800%27%20height%3D%27450%27%20fill%3D%27url(%23g)%27/%3E%3Crect%20y%3D%27438%27%20width%3D%27800%27%20height%3D%2712%27%20fill%3D%27%23E63946%27/%3E%3Cpath%20d%3D%27M170%20285%20L235%20215%20L350%20190%20L520%20190%20L610%20235%20L655%20255%20L655%20295%20L170%20295%20Z%27%20fill%3D%27none%27%20stroke%3D%27%23E63946%27%20stroke-width%3D%276%27%20stroke-linejoin%3D%27round%27/%3E%3Ccircle%20cx%3D%27265%27%20cy%3D%27298%27%20r%3D%2734%27%20fill%3D%27%230F1115%27%20stroke%3D%27%23F4F5F7%27%20stroke-width%3D%276%27/%3E%3Ccircle%20cx%3D%27565%27%20cy%3D%27298%27%20r%3D%2734%27%20fill%3D%27%230F1115%27%20stroke%3D%27%23F4F5F7%27%20stroke-width%3D%276%27/%3E%3Ctext%20x%3D%27400%27%20y%3D%27120%27%20text-anchor%3D%27middle%27%20fill%3D%27%23F4F5F7%27%20font-family%3D%27Segoe%20UI%2C%20Arial%2C%20sans-serif%27%20font-size%3D%2734%27%20font-weight%3D%27700%27%20letter-spacing%3D%274%27%3EGARAJE%20V8%3C/text%3E%3Ctext%20x%3D%27400%27%20y%3D%27380%27%20text-anchor%3D%27middle%27%20fill%3D%27%23A7B0BE%27%20font-family%3D%27Segoe%20UI%2C%20Arial%2C%20sans-serif%27%20font-size%3D%2718%27%3ENissan%20Skyline%20GT-R%20R34%3C/text%3E%3C/svg%3E';"
+                >
+              </div>
+              <div class="card-body d-flex flex-column">
+                <div class="d-flex justify-content-between align-items-center mb-2">
+                  <span class="badge badge-categoria">JDM</span>
+                  <span class="small texto-secundario fw-semibold">Año 1999</span>
+                </div>
+                <h2 class="h5 fw-bold mb-2">Nissan Skyline GT-R R34</h2>
+                <div class="mb-3">
+                  <span class="potencia-chip">280 HP</span>
+                </div>
+                <div class="mt-auto d-grid gap-2">
+                  <button
+                    type="button"
+                    class="btn btn-rojo btn-ficha"
+                    data-bs-toggle="modal"
+                    data-bs-target="#modalFichaTecnica"
+                    data-titulo="Nissan Skyline GT-R R34"
+                    data-categoria="JDM"
+                    data-motor="6 en línea RB26DETT 2.6L Biturbo"
+                    data-potencia="280 HP"
+                    data-anio="1999"
+                    data-aceleracion="4.9 s"
+                    data-resena="Apodado Godzilla, combina el mítico motor RB26DETT biturbo con tracción integral inteligente ATTESA E-TS y telemetría digital pionera en el tablero."
+                  >
+                    Ver ficha técnica
+                  </button>
+                  <button type="button" class="btn btn-contorno-claro btn-favorito" data-favorito="false">
+                    Guardar en Mi Garaje
+                  </button>
+                </div>
+              </div>
+            </article>
+          </div>
+
+          <!-- 5. Toyota Supra MK4 -->
+          <div class="col-12 col-md-6 col-lg-4 item-vehiculo" data-categoria="JDM" data-nombre="Toyota Supra MK4">
+            <article class="card tarjeta-garaje tarjeta-vehiculo h-100">
+              <div class="vehiculo-img-wrap">
+                <img
+                  src="https://commons.wikimedia.org/wiki/Special:FilePath/Toyota_Supra_A80.jpg?width=1200"
+                  alt="Toyota Supra MK4"
+                  class="vehiculo-img"
+                  onerror="this.onerror=null; this.src='data:image/svg+xml;charset=UTF-8,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%20800%20450%27%3E%3Cdefs%3E%3ClinearGradient%20id%3D%27g%27%20x1%3D%270%27%20y1%3D%270%27%20x2%3D%271%27%20y2%3D%271%27%3E%3Cstop%20offset%3D%270%25%27%20stop-color%3D%27%230F1115%27/%3E%3Cstop%20offset%3D%27100%25%27%20stop-color%3D%27%231A1E26%27/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect%20width%3D%27800%27%20height%3D%27450%27%20fill%3D%27url(%23g)%27/%3E%3Crect%20y%3D%27438%27%20width%3D%27800%27%20height%3D%2712%27%20fill%3D%27%23E63946%27/%3E%3Cpath%20d%3D%27M170%20285%20L235%20215%20L350%20190%20L520%20190%20L610%20235%20L655%20255%20L655%20295%20L170%20295%20Z%27%20fill%3D%27none%27%20stroke%3D%27%23E63946%27%20stroke-width%3D%276%27%20stroke-linejoin%3D%27round%27/%3E%3Ccircle%20cx%3D%27265%27%20cy%3D%27298%27%20r%3D%2734%27%20fill%3D%27%230F1115%27%20stroke%3D%27%23F4F5F7%27%20stroke-width%3D%276%27/%3E%3Ccircle%20cx%3D%27565%27%20cy%3D%27298%27%20r%3D%2734%27%20fill%3D%27%230F1115%27%20stroke%3D%27%23F4F5F7%27%20stroke-width%3D%276%27/%3E%3Ctext%20x%3D%27400%27%20y%3D%27120%27%20text-anchor%3D%27middle%27%20fill%3D%27%23F4F5F7%27%20font-family%3D%27Segoe%20UI%2C%20Arial%2C%20sans-serif%27%20font-size%3D%2734%27%20font-weight%3D%27700%27%20letter-spacing%3D%274%27%3EGARAJE%20V8%3C/text%3E%3Ctext%20x%3D%27400%27%20y%3D%27380%27%20text-anchor%3D%27middle%27%20fill%3D%27%23A7B0BE%27%20font-family%3D%27Segoe%20UI%2C%20Arial%2C%20sans-serif%27%20font-size%3D%2718%27%3EToyota%20Supra%20MK4%3C/text%3E%3C/svg%3E';"
+                >
+              </div>
+              <div class="card-body d-flex flex-column">
+                <div class="d-flex justify-content-between align-items-center mb-2">
+                  <span class="badge badge-categoria">JDM</span>
+                  <span class="small texto-secundario fw-semibold">Año 1994</span>
+                </div>
+                <h2 class="h5 fw-bold mb-2">Toyota Supra MK4</h2>
+                <div class="mb-3">
+                  <span class="potencia-chip">320 HP</span>
+                </div>
+                <div class="mt-auto d-grid gap-2">
+                  <button
+                    type="button"
+                    class="btn btn-rojo btn-ficha"
+                    data-bs-toggle="modal"
+                    data-bs-target="#modalFichaTecnica"
+                    data-titulo="Toyota Supra MK4"
+                    data-categoria="JDM"
+                    data-motor="6 en línea 2JZ-GTE 3.0L Biturbo"
+                    data-potencia="320 HP"
+                    data-anio="1994"
+                    data-aceleracion="4.6 s"
+                    data-resena="Icono absoluto de la cultura deportiva japonesa gracias al indestructible bloque de hierro fundido 2JZ-GTE con turbos secuenciales y diseño aerodinámico atemporal."
+                  >
+                    Ver ficha técnica
+                  </button>
+                  <button type="button" class="btn btn-contorno-claro btn-favorito" data-favorito="false">
+                    Guardar en Mi Garaje
+                  </button>
+                </div>
+              </div>
+            </article>
+          </div>
+
+          <!-- 6. Porsche 911 Carrera RS -->
+          <div class="col-12 col-md-6 col-lg-4 item-vehiculo" data-categoria="Europeos" data-nombre="Porsche 911 Carrera RS">
+            <article class="card tarjeta-garaje tarjeta-vehiculo h-100">
+              <div class="vehiculo-img-wrap">
+                <img
+                  src="https://commons.wikimedia.org/wiki/Special:FilePath/1973_Porsche_911_Carrera_RS_2.jpg?width=1200"
+                  alt="Porsche 911 Carrera RS"
+                  class="vehiculo-img"
+                  onerror="this.onerror=null; this.src='data:image/svg+xml;charset=UTF-8,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%20800%20450%27%3E%3Cdefs%3E%3ClinearGradient%20id%3D%27g%27%20x1%3D%270%27%20y1%3D%270%27%20x2%3D%271%27%20y2%3D%271%27%3E%3Cstop%20offset%3D%270%25%27%20stop-color%3D%27%230F1115%27/%3E%3Cstop%20offset%3D%27100%25%27%20stop-color%3D%27%231A1E26%27/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect%20width%3D%27800%27%20height%3D%27450%27%20fill%3D%27url(%23g)%27/%3E%3Crect%20y%3D%27438%27%20width%3D%27800%27%20height%3D%2712%27%20fill%3D%27%23E63946%27/%3E%3Cpath%20d%3D%27M170%20285%20L235%20215%20L350%20190%20L520%20190%20L610%20235%20L655%20255%20L655%20295%20L170%20295%20Z%27%20fill%3D%27none%27%20stroke%3D%27%23E63946%27%20stroke-width%3D%276%27%20stroke-linejoin%3D%27round%27/%3E%3Ccircle%20cx%3D%27265%27%20cy%3D%27298%27%20r%3D%2734%27%20fill%3D%27%230F1115%27%20stroke%3D%27%23F4F5F7%27%20stroke-width%3D%276%27/%3E%3Ccircle%20cx%3D%27565%27%20cy%3D%27298%27%20r%3D%2734%27%20fill%3D%27%230F1115%27%20stroke%3D%27%23F4F5F7%27%20stroke-width%3D%276%27/%3E%3Ctext%20x%3D%27400%27%20y%3D%27120%27%20text-anchor%3D%27middle%27%20fill%3D%27%23F4F5F7%27%20font-family%3D%27Segoe%20UI%2C%20Arial%2C%20sans-serif%27%20font-size%3D%2734%27%20font-weight%3D%27700%27%20letter-spacing%3D%274%27%3EGARAJE%20V8%3C/text%3E%3Ctext%20x%3D%27400%27%20y%3D%27380%27%20text-anchor%3D%27middle%27%20fill%3D%27%23A7B0BE%27%20font-family%3D%27Segoe%20UI%2C%20Arial%2C%20sans-serif%27%20font-size%3D%2718%27%3EPorsche%20911%20Carrera%20RS%3C/text%3E%3C/svg%3E';"
+                >
+              </div>
+              <div class="card-body d-flex flex-column">
+                <div class="d-flex justify-content-between align-items-center mb-2">
+                  <span class="badge badge-categoria">Europeos</span>
+                  <span class="small texto-secundario fw-semibold">Año 1973</span>
+                </div>
+                <h2 class="h5 fw-bold mb-2">Porsche 911 Carrera RS</h2>
+                <div class="mb-3">
+                  <span class="potencia-chip">210 HP</span>
+                </div>
+                <div class="mt-auto d-grid gap-2">
+                  <button
+                    type="button"
+                    class="btn btn-rojo btn-ficha"
+                    data-bs-toggle="modal"
+                    data-bs-target="#modalFichaTecnica"
+                    data-titulo="Porsche 911 Carrera RS"
+                    data-categoria="Europeos"
+                    data-motor="Bóxer 6 cilindros 2.7L atmosférico"
+                    data-potencia="210 HP"
+                    data-anio="1973"
+                    data-aceleracion="5.6 s"
+                    data-resena="Creado para homologación en competición con su icónico alerón cola de pato y menos de una tonelada de peso, es considerado uno de los 911 más puros jamás fabricados."
+                  >
+                    Ver ficha técnica
+                  </button>
+                  <button type="button" class="btn btn-contorno-claro btn-favorito" data-favorito="false">
+                    Guardar en Mi Garaje
+                  </button>
+                </div>
+              </div>
+            </article>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- Formulario de contacto / agendar visita -->
+    <section id="contacto" class="py-5">
+      <div class="container">
+        <div class="row justify-content-center">
+          <div class="col-lg-8">
+            <div class="panel-formulario p-4 p-md-5">
+              <div class="linea-acento mb-2"></div>
+              <h2 class="fw-bold mb-1">Solicitar información / agendar visita</h2>
+              <p class="texto-secundario mb-4">
+                Completa el formulario para recibir la ficha detallada o coordinar una visita al Garaje V8.
+              </p>
+
+              <!-- Alertas controladas por jQuery (ocultas por defecto) -->
+              <div id="alerta-error" class="alert alert-danger" role="alert" style="display: none;"></div>
+              <div id="alerta-exito" class="alert alert-success" role="alert" style="display: none;"></div>
+
+              <form id="form-visita" novalidate>
+                <div class="row g-3">
+                  <div class="col-md-6">
+                    <label for="input-nombre" class="form-label fw-semibold">Nombre completo</label>
+                    <input type="text" id="input-nombre" class="form-control control-oscuro" placeholder="Ej. Oscar Singo">
+                  </div>
+                  <div class="col-md-6">
+                    <label for="input-correo" class="form-label fw-semibold">Correo electrónico</label>
+                    <input type="email" id="input-correo" class="form-control control-oscuro" placeholder="nombre@correo.com">
+                  </div>
+                  <div class="col-12">
+                    <label for="select-carro" class="form-label fw-semibold">Carro de interés</label>
+                    <select id="select-carro" class="form-select control-oscuro">
+                      <option value="">Selecciona un vehículo...</option>
+                      <option value="Ford Mustang Fastback 1969">Ford Mustang Fastback 1969</option>
+                      <option value="Chevrolet Camaro SS 1970">Chevrolet Camaro SS 1970</option>
+                      <option value="Dodge Charger R/T 1969">Dodge Charger R/T 1969</option>
+                      <option value="Nissan Skyline GT-R R34">Nissan Skyline GT-R R34</option>
+                      <option value="Toyota Supra MK4">Toyota Supra MK4</option>
+                      <option value="Porsche 911 Carrera RS">Porsche 911 Carrera RS</option>
+                    </select>
+                  </div>
+                  <div class="col-12">
+                    <label for="textarea-comentario" class="form-label fw-semibold">Comentario</label>
+                    <textarea id="textarea-comentario" class="form-control control-oscuro" rows="3" placeholder="Cuéntanos qué información deseas o el día preferido para tu visita..."></textarea>
+                  </div>
+                  <div class="col-12 pt-2">
+                    <button type="submit" class="btn btn-rojo px-4 py-2">
+                      Enviar solicitud
+                    </button>
+                  </div>
+                </div>
+              </form>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Único Modal de Bootstrap llenado dinámicamente con jQuery -->
+  <div class="modal fade modal-garaje" id="modalFichaTecnica" tabindex="-1" aria-labelledby="modal-titulo" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-lg">
+      <div class="modal-content">
+        <div class="modal-header">
+          <div>
+            <span id="modal-categoria" class="badge badge-categoria mb-1">Categoría</span>
+            <h3 class="modal-title h4 fw-bold" id="modal-titulo">Vehículo</h3>
+          </div>
+          <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+        </div>
+        <div class="modal-body">
+          <div class="row g-3 mb-4">
+            <div class="col-sm-6">
+              <div class="especificacion-item">
+                <span class="especificacion-etiqueta">Motor</span>
+                <span id="modal-motor" class="especificacion-valor">-</span>
+              </div>
+            </div>
+            <div class="col-sm-6">
+              <div class="especificacion-item">
+                <span class="especificacion-etiqueta">Potencia</span>
+                <span id="modal-potencia" class="especificacion-valor">-</span>
+              </div>
+            </div>
+            <div class="col-sm-6">
+              <div class="especificacion-item">
+                <span class="especificacion-etiqueta">Año</span>
+                <span id="modal-anio" class="especificacion-valor">-</span>
+              </div>
+            </div>
+            <div class="col-sm-6">
+              <div class="especificacion-item">
+                <span class="especificacion-etiqueta">Aceleración 0-100 km/h</span>
+                <span id="modal-aceleracion" class="especificacion-valor">-</span>
+              </div>
+            </div>
+          </div>
+
+          <h4 class="h6 text-uppercase texto-secundario fw-bold mb-2">Reseña</h4>
+          <p id="modal-resena" class="mb-0 lh-base"></p>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-contorno-claro" data-bs-dismiss="modal">Cerrar</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer consistente -->
+  <footer class="footer-garaje py-4 mt-5">
+    <div class="container">
+      <div class="row align-items-center gy-2">
+        <div class="col-md-6 text-center text-md-start">
+          <strong class="text-white">Garaje <span class="marca-acento">V8</span></strong>
+          <span class="ms-2 small">Proyecto académico de desarrollo web estático.</span>
+        </div>
+        <div class="col-md-6 text-center text-md-end small">
+          <a href="index.html" class="me-3">Inicio</a>
+          <a href="catalogo.html">Catálogo</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Scripts en el orden exacto: 1) jQuery 4.1.0, 2) Bootstrap Bundle 5.3.9, 3) js/app.js -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/4.1.0/jquery.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

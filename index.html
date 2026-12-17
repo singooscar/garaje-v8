@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="es" data-bs-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Garaje V8 | Clásicos, Muscle Cars y Deportivos Icónicos</title>
+
+  <!-- Bootstrap 5.3.9 CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css" rel="stylesheet">
+  <!-- Estilos propios -->
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+  <!-- Barra de navegación responsiva -->
+  <nav class="navbar navbar-expand-lg navbar-dark navbar-garaje sticky-top">
+    <div class="container">
+      <a class="navbar-brand" href="index.html">
+        Garaje <span class="marca-acento">V8</span>
+      </a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menuPrincipal" aria-controls="menuPrincipal" aria-expanded="false" aria-label="Abrir menú de navegación">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="menuPrincipal">
+        <ul class="navbar-nav ms-auto gap-lg-2">
+          <li class="nav-item">
+            <a class="nav-link active" aria-current="page" href="index.html">Inicio</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="catalogo.html">Catálogo</a>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <main>
+    <!-- Sección Hero -->
+    <header class="hero-garaje">
+      <div class="container">
+        <div class="row align-items-center g-4">
+          <div class="col-lg-8">
+            <span class="etiqueta-superior mb-3">Colección Clásica &amp; Performance</span>
+            <h1 class="hero-titulo mb-3">
+              El rugido eterno de los <span class="marca-acento">motores legendarios</span>
+            </h1>
+            <p class="lead texto-secundario mb-4">
+              Explora los muscle cars V8, iconos JDM y deportivos europeos que marcaron la historia del automovilismo por su diseño, sonido y mecánica pura.
+            </p>
+            <div class="d-flex flex-wrap gap-3">
+              <a href="catalogo.html" class="btn btn-rojo btn-lg px-4">
+                Explorar Catálogo
+              </a>
+              <a href="#destacados" class="btn btn-contorno-claro btn-lg px-4">
+                Ver Destacados
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Sección Carousel de 3 carros destacados -->
+    <section id="destacados" class="py-5">
+      <div class="container">
+        <div class="mb-4">
+          <div class="linea-acento mb-2"></div>
+          <h2 class="fw-bold mb-1">Vehículos Destacados</h2>
+          <p class="texto-secundario mb-0">Tres leyendas representativas de nuestra colección permanente.</p>
+        </div>
+
+        <div id="carruselDestacados" class="carousel slide carrusel-garaje" data-bs-ride="carousel">
+          <div class="carousel-indicators">
+            <button type="button" data-bs-target="#carruselDestacados" data-bs-slide-to="0" class="active" aria-current="true" aria-label="Ford Mustang Fastback 1969"></button>
+            <button type="button" data-bs-target="#carruselDestacados" data-bs-slide-to="1" aria-label="Chevrolet Camaro SS 1970"></button>
+            <button type="button" data-bs-target="#carruselDestacados" data-bs-slide-to="2" aria-label="Porsche 911 Carrera"></button>
+          </div>
+
+          <div class="carousel-inner">
+            <!-- Slide 1 -->
+            <div class="carousel-item active">
+              <div class="carrusel-img-wrap">
+                <img
+                  src="https://commons.wikimedia.org/wiki/Special:FilePath/1969_Ford_Mustang_fastback_(7708145162).jpg?width=1200"
+                  alt="Ford Mustang Fastback 1969"
+                  class="carrusel-img"
+                  onerror="this.onerror=null; this.src='data:image/svg+xml;charset=UTF-8,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%20800%20450%27%3E%3Cdefs%3E%3ClinearGradient%20id%3D%27g%27%20x1%3D%270%27%20y1%3D%270%27%20x2%3D%271%27%20y2%3D%271%27%3E%3Cstop%20offset%3D%270%25%27%20stop-color%3D%27%230F1115%27/%3E%3Cstop%20offset%3D%27100%25%27%20stop-color%3D%27%231A1E26%27/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect%20width%3D%27800%27%20height%3D%27450%27%20fill%3D%27url(%23g)%27/%3E%3Crect%20y%3D%27438%27%20width%3D%27800%27%20height%3D%2712%27%20fill%3D%27%23E63946%27/%3E%3Cpath%20d%3D%27M170%20285%20L235%20215%20L350%20190%20L520%20190%20L610%20235%20L655%20255%20L655%20295%20L170%20295%20Z%27%20fill%3D%27none%27%20stroke%3D%27%23E63946%27%20stroke-width%3D%276%27%20stroke-linejoin%3D%27round%27/%3E%3Ccircle%20cx%3D%27265%27%20cy%3D%27298%27%20r%3D%2734%27%20fill%3D%27%230F1115%27%20stroke%3D%27%23F4F5F7%27%20stroke-width%3D%276%27/%3E%3Ccircle%20cx%3D%27565%27%20cy%3D%27298%27%20r%3D%2734%27%20fill%3D%27%230F1115%27%20stroke%3D%27%23F4F5F7%27%20stroke-width%3D%276%27/%3E%3Ctext%20x%3D%27400%27%20y%3D%27120%27%20text-anchor%3D%27middle%27%20fill%3D%27%23F4F5F7%27%20font-family%3D%27Segoe%20UI%2C%20Arial%2C%20sans-serif%27%20font-size%3D%2734%27%20font-weight%3D%27700%27%20letter-spacing%3D%274%27%3EGARAJE%20V8%3C/text%3E%3Ctext%20x%3D%27400%27%20y%3D%27380%27%20text-anchor%3D%27middle%27%20fill%3D%27%23A7B0BE%27%20font-family%3D%27Segoe%20UI%2C%20Arial%2C%20sans-serif%27%20font-size%3D%2718%27%3EFord%20Mustang%20Fastback%201969%3C/text%3E%3C/svg%3E';"
+                >
+                <div class="carrusel-degradado"></div>
+              </div>
+              <div class="carousel-caption">
+                <span class="badge badge-categoria mb-2">Muscle V8</span>
+                <h3>Ford Mustang Fastback 1969</h3>
+                <p class="mb-0">Silueta agresiva, motor V8 Cobra Jet de 7.0 litros y pura presencia americana en el asfalto.</p>
+              </div>
+            </div>
+
+            <!-- Slide 2 -->
+            <div class="carousel-item">
+              <div class="carrusel-img-wrap">
+                <img
+                  src="https://commons.wikimedia.org/wiki/Special:FilePath/1970_Camaro_SS_(11148366566).jpg?width=1200"
+                  alt="Chevrolet Camaro SS 1970"
+                  class="carrusel-img"
+                  onerror="this.onerror=null; this.src='data:image/svg+xml;charset=UTF-8,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%20800%20450%27%3E%3Cdefs%3E%3ClinearGradient%20id%3D%27g%27%20x1%3D%270%27%20y1%3D%270%27%20x2%3D%271%27%20y2%3D%271%27%3E%3Cstop%20offset%3D%270%25%27%20stop-color%3D%27%230F1115%27/%3E%3Cstop%20offset%3D%27100%25%27%20stop-color%3D%27%231A1E26%27/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect%20width%3D%27800%27%20height%3D%27450%27%20fill%3D%27url(%23g)%27/%3E%3Crect%20y%3D%27438%27%20width%3D%27800%27%20height%3D%2712%27%20fill%3D%27%23E63946%27/%3E%3Cpath%20d%3D%27M170%20285%20L235%20215%20L350%20190%20L520%20190%20L610%20235%20L655%20255%20L655%20295%20L170%20295%20Z%27%20fill%3D%27none%27%20stroke%3D%27%23E63946%27%20stroke-width%3D%276%27%20stroke-linejoin%3D%27round%27/%3E%3Ccircle%20cx%3D%27265%27%20cy%3D%27298%27%20r%3D%2734%27%20fill%3D%27%230F1115%27%20stroke%3D%27%23F4F5F7%27%20stroke-width%3D%276%27/%3E%3Ccircle%20cx%3D%27565%27%20cy%3D%27298%27%20r%3D%2734%27%20fill%3D%27%230F1115%27%20stroke%3D%27%23F4F5F7%27%20stroke-width%3D%276%27/%3E%3Ctext%20x%3D%27400%27%20y%3D%27120%27%20text-anchor%3D%27middle%27%20fill%3D%27%23F4F5F7%27%20font-family%3D%27Segoe%20UI%2C%20Arial%2C%20sans-serif%27%20font-size%3D%2734%27%20font-weight%3D%27700%27%20letter-spacing%3D%274%27%3EGARAJE%20V8%3C/text%3E%3Ctext%20x%3D%27400%27%20y%3D%27380%27%20text-anchor%3D%27middle%27%20fill%3D%27%23A7B0BE%27%20font-family%3D%27Segoe%20UI%2C%20Arial%2C%20sans-serif%27%20font-size%3D%2718%27%3EChevrolet%20Camaro%20SS%201970%3C/text%3E%3C/svg%3E';"
+                >
+                <div class="carrusel-degradado"></div>
+              </div>
+              <div class="carousel-caption">
+                <span class="badge badge-categoria mb-2">Muscle V8</span>
+                <h3>Chevrolet Camaro SS 1970</h3>
+                <p class="mb-0">El inicio de la segunda generación con chasis afinado y un bloque V8 396 de alto torque.</p>
+              </div>
+            </div>
+
+            <!-- Slide 3 -->
+            <div class="carousel-item">
+              <div class="carrusel-img-wrap">
+                <img
+                  src="https://commons.wikimedia.org/wiki/Special:FilePath/1973_Porsche_911_Carrera_RS_2.jpg?width=1200"
+                  alt="Porsche 911 Carrera"
+                  class="carrusel-img"
+                  onerror="this.onerror=null; this.src='data:image/svg+xml;charset=UTF-8,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%20800%20450%27%3E%3Cdefs%3E%3ClinearGradient%20id%3D%27g%27%20x1%3D%270%27%20y1%3D%270%27%20x2%3D%271%27%20y2%3D%271%27%3E%3Cstop%20offset%3D%270%25%27%20stop-color%3D%27%230F1115%27/%3E%3Cstop%20offset%3D%27100%25%27%20stop-color%3D%27%231A1E26%27/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect%20width%3D%27800%27%20height%3D%27450%27%20fill%3D%27url(%23g)%27/%3E%3Crect%20y%3D%27438%27%20width%3D%27800%27%20height%3D%2712%27%20fill%3D%27%23E63946%27/%3E%3Cpath%20d%3D%27M170%20285%20L235%20215%20L350%20190%20L520%20190%20L610%20235%20L655%20255%20L655%20295%20L170%20295%20Z%27%20fill%3D%27none%27%20stroke%3D%27%23E63946%27%20stroke-width%3D%276%27%20stroke-linejoin%3D%27round%27/%3E%3Ccircle%20cx%3D%27265%27%20cy%3D%27298%27%20r%3D%2734%27%20fill%3D%27%230F1115%27%20stroke%3D%27%23F4F5F7%27%20stroke-width%3D%276%27/%3E%3Ccircle%20cx%3D%27565%27%20cy%3D%27298%27%20r%3D%2734%27%20fill%3D%27%230F1115%27%20stroke%3D%27%23F4F5F7%27%20stroke-width%3D%276%27/%3E%3Ctext%20x%3D%27400%27%20y%3D%27120%27%20text-anchor%3D%27middle%27%20fill%3D%27%23F4F5F7%27%20font-family%3D%27Segoe%20UI%2C%20Arial%2C%20sans-serif%27%20font-size%3D%2734%27%20font-weight%3D%27700%27%20letter-spacing%3D%274%27%3EGARAJE%20V8%3C/text%3E%3Ctext%20x%3D%27400%27%20y%3D%27380%27%20text-anchor%3D%27middle%27%20fill%3D%27%23A7B0BE%27%20font-family%3D%27Segoe%20UI%2C%20Arial%2C%20sans-serif%27%20font-size%3D%2718%27%3EPorsche%20911%20Carrera%3C/text%3E%3C/svg%3E';"
+                >
+                <div class="carrusel-degradado"></div>
+              </div>
+              <div class="carousel-caption">
+                <span class="badge badge-categoria mb-2">Clásicos Europeos</span>
+                <h3>Porsche 911 Carrera</h3>
+                <p class="mb-0">Ligereza extrema, motor bóxer refrigerado por aire y precisión quirúrgica en cada curva.</p>
+              </div>
+            </div>
+          </div>
+
+          <button class="carousel-control-prev" type="button" data-bs-target="#carruselDestacados" data-bs-slide="prev">
+            <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+            <span class="visually-hidden">Anterior</span>
+          </button>
+          <button class="carousel-control-next" type="button" data-bs-target="#carruselDestacados" data-bs-slide="next">
+            <span class="carousel-control-next-icon" aria-hidden="true"></span>
+            <span class="visually-hidden">Siguiente</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Sección Categorías -->
+    <section class="py-5">
+      <div class="container">
+        <div class="mb-4">
+          <div class="linea-acento mb-2"></div>
+          <h2 class="fw-bold mb-1">Categorías</h2>
+          <p class="texto-secundario mb-0">Tres filosofías distintas para entender la velocidad y el diseño automotriz.</p>
+        </div>
+
+        <div class="row g-4">
+          <div class="col-md-4">
+            <article class="card tarjeta-garaje tarjeta-categoria h-100 p-4">
+              <div class="categoria-barra mb-3"></div>
+              <h3 class="h4 fw-bold mb-2">Muscle V8</h3>
+              <p class="texto-secundario mb-4">
+                Clásicos norteamericanos de gran cilindrada, par motor descomunal desde bajas revoluciones y un sonido inconfundible.
+              </p>
+              <div class="mt-auto">
+                <a href="catalogo.html" class="btn btn-contorno-claro btn-sm">Ver modelos Muscle V8</a>
+              </div>
+            </article>
+          </div>
+
+          <div class="col-md-4">
+            <article class="card tarjeta-garaje tarjeta-categoria h-100 p-4">
+              <div class="categoria-barra mb-3"></div>
+              <h3 class="h4 fw-bold mb-2">Deportivos JDM</h3>
+              <p class="texto-secundario mb-4">
+                Ingeniería japonesa de los años 90 equipada con motores turboalimentados, alta fiabilidad y gran potencial de preparación.
+              </p>
+              <div class="mt-auto">
+                <a href="catalogo.html" class="btn btn-contorno-claro btn-sm">Ver modelos JDM</a>
+              </div>
+            </article>
+          </div>
+
+          <div class="col-md-4">
+            <article class="card tarjeta-garaje tarjeta-categoria h-100 p-4">
+              <div class="categoria-barra mb-3"></div>
+              <h3 class="h4 fw-bold mb-2">Clásicos Europeos</h3>
+              <p class="texto-secundario mb-4">
+                Deportivos nacidos para el circuito y carreteras de montaña, donde el equilibrio del chasis y el peso contenido mandan.
+              </p>
+              <div class="mt-auto">
+                <a href="catalogo.html" class="btn btn-contorno-claro btn-sm">Ver Clásicos Europeos</a>
+              </div>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Sección 3 datos técnicos destacados -->
+    <section class="py-5">
+      <div class="container">
+        <div class="mb-4">
+          <div class="linea-acento mb-2"></div>
+          <h2 class="fw-bold mb-1">Claves de Ingeniería</h2>
+          <p class="texto-secundario mb-0">Fundamentos mecánicos que definen el carácter de estos vehículos.</p>
+        </div>
+
+        <div class="row g-4">
+          <div class="col-md-4">
+            <div class="tarjeta-dato">
+              <div class="dato-numero mb-2">90° V8</div>
+              <h3 class="h5 fw-bold mb-2">Arquitectura V8</h3>
+              <p class="texto-secundario mb-0">
+                Ocho cilindros dispuestos en dos bancadas a 90 grados logran un bloque compacto, equilibrio armónico y entrega contundente de torque.
+              </p>
+            </div>
+          </div>
+
+          <div class="col-md-4">
+            <div class="tarjeta-dato">
+              <div class="dato-numero mb-2">RWD</div>
+              <h3 class="h5 fw-bold mb-2">Tracción trasera</h3>
+              <p class="texto-secundario mb-0">
+                Separa la dirección en el eje delantero del empuje en el eje posterior, mejorando el reparto de masas y la respuesta al acelerar.
+              </p>
+            </div>
+          </div>
+
+          <div class="col-md-4">
+            <div class="tarjeta-dato">
+              <div class="dato-numero mb-2">kg / HP</div>
+              <h3 class="h5 fw-bold mb-2">Relación peso/potencia</h3>
+              <p class="texto-secundario mb-0">
+                Reducir kilogramos mejora aceleración, frenada y paso por curva al mismo tiempo; por eso un clásico ligero rinde como un gigante.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer consistente -->
+  <footer class="footer-garaje py-4 mt-5">
+    <div class="container">
+      <div class="row align-items-center gy-2">
+        <div class="col-md-6 text-center text-md-start">
+          <strong class="text-white">Garaje <span class="marca-acento">V8</span></strong>
+          <span class="ms-2 small">Proyecto académico de desarrollo web estático.</span>
+        </div>
+        <div class="col-md-6 text-center text-md-end small">
+          <a href="index.html" class="me-3">Inicio</a>
+          <a href="catalogo.html">Catálogo</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Scripts en el orden exacto: 1) jQuery 4.1.0, 2) Bootstrap Bundle 5.3.9, 3) js/app.js -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/4.1.0/jquery.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
